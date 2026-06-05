@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f7b6c">
+  <meta name="description" content="AI travel planner app for places, hotels, restaurants, bookings, safety, GPS suggestions, and 24/7 Grok chatbot support.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TourEase AI">
+  <title>TourEase AI Travel Planner</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="{{ url_for('static', filename='icons/icon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">AICTE MIC Student Innovation</p>
+      <h1>TourEase AI</h1>
+    </div>
+    <nav>
+      <a href="#planner">Planner</a>
+      <a href="#booking">Booking</a>
+      <a href="#support">24/7 Chat</a>
+      <button class="install-btn" id="installBtn" hidden>Install App</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Travel & Tourism Software Solution</p>
+        <h2>One app for planning, booking, safety, food, and travel support.</h2>
+        <p>Users select their place, budget, and interests. The app recommends tourist places, hotels, restaurants, routes, day-wise plans, alerts, and chatbot help.</p>
+      </div>
+      <form class="auth-panel" id="authForm">
+        <h3>User System</h3>
+        <input id="name" placeholder="Name" required>
+        <input id="email" type="email" placeholder="Email" required>
+        <input id="password" type="password" placeholder="Password" required>
+        <input id="location" placeholder="Your location">
+        <button type="submit">Signup / Login</button>
+        <p id="authStatus"></p>
+      </form>
+    </section>
+
+    <section id="planner" class="workspace">
+      <div class="panel input-panel">
+        <h3>Input System</h3>
+        <label>Place selected by user</label>
+        <select id="destination">
+          {% for destination in destinations %}
+          <option value="{{ destination }}">{{ destination }}</option>
+          {% endfor %}
+        </select>
+
+        <label>Budget</label>
+        <input id="budget" type="number" min="1000" value="8000">
+
+        <label>Days</label>
+        <input id="days" type="number" min="1" max="7" value="3">
+
+        <label>Interests</label>
+        <div class="chips">
+          <label><input type="checkbox" value="beach"> Beach</label>
+          <label><input type="checkbox" value="heritage"> Heritage</label>
+          <label><input type="checkbox" value="adventure"> Adventure</label>
+          <label><input type="checkbox" value="food"> Food</label>
+          <label><input type="checkbox" value="nature"> Nature</label>
+        </div>
+        <button id="planBtn">Generate AI Solution</button>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-head">
+          <h3>AI Recommendations</h3>
+          <span id="selectedPlace">No trip generated</span>
+        </div>
+        <div id="results" class="results empty">Select a place and generate your plan.</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel" id="booking">
+        <h3>Booking System</h3>
+        <input id="bookingItem" placeholder="Hotel or service name">
+        <input id="bookingDate" type="date">
+        <select id="bookingType">
+          <option value="hotel">Hotel booking</option>
+          <option value="service">Service booking</option>
+        </select>
+        <button id="bookBtn">Confirm Booking</button>
+        <p id="bookingStatus"></p>
+      </div>
+
+      <div class="panel">
+        <h3>Safety & Notifications</h3>
+        <div id="safetyList">Safety info appears after plan generation.</div>
+        <div id="notifications"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Location Tracking</h3>
+        <p id="gpsStatus">GPS suggestions ready. Allow location to show nearby travel help.</p>
+        <button id="gpsBtn">Use My Location</button>
+      </div>
+    </section>
+
+    <section id="support" class="chat-section">
+      <div class="panel chat-panel">
+        <div class="panel-head">
+          <h3>24/7 Grok Chatbot</h3>
+          <span>Travel support</span>
+        </div>
+        <div id="chatLog" class="chat-log">
+          <div class="bot">Hi! Ask me about routes, hotel issues, food, safety, or booking problems.</div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" placeholder="Type your problem or question..." required>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

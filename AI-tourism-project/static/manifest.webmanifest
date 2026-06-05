@@ -1,0 +1,34 @@
+{
+  "name": "TourEase AI Travel Planner",
+  "short_name": "TourEase AI",
+  "description": "AI travel planning, hotel booking, restaurant discovery, safety help, GPS suggestions, and 24/7 chatbot support.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#0f7b6c",
+  "orientation": "portrait-primary",
+  "categories": ["travel", "navigation", "productivity"],
+  "icons": [
+    {
+      "src": "/static/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Plan Trip",
+      "short_name": "Planner",
+      "url": "/#planner",
+      "description": "Create a day-wise travel plan."
+    },
+    {
+      "name": "24/7 Chat Support",
+      "short_name": "Chat",
+      "url": "/#support",
+      "description": "Ask the AI chatbot for travel help."
+    }
+  ]
+}
